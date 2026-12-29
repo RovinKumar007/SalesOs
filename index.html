@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SalesOS - Performance Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <h2 class="logo">Sales<span>OS</span></h2>
+
+        <nav>
+            <a href="#" class="nav-link active" data-page="dashboard">Dashboard</a>
+            <a href="#" class="nav-link" data-page="data">Data & Activity</a>
+            <a href="#" class="nav-link" data-page="analysis">Analysis</a>
+        </nav>
+
+        <div class="developer-signature">
+            <span>DESIGNED & DEVELOPED BY</span>
+            <div class="signature-name">Rovin Kumar</div>
+        </div>
+
+        <div class="sidebar-bottom">
+            Personal Performance
+            <small>SalesOS v1.1</small>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <div id="dashboardPage" class="page">
+            <header class="topbar">
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Track your sales performance.</p>
+                </div>
+                <div class="filter-area">
+                    <select id="dashboardPeriod">
+                        <option value="monthly">Monthly</option>
+                        <option value="daily">Daily</option>
+                    </select>
+                    <input type="month" id="monthPicker">
+                    <input type="date" id="dayPicker" hidden>
+                </div>
+            </header>
+
+            <section class="score-card">
+                <p>Overall Performance</p>
+                <h2 id="score">0 <span>/100</span></h2>
+                <div class="progress"><div id="scoreBar"></div></div>
+                <p id="scoreMessage">Add your leads to start tracking.</p>
+            </section>
+
+            <section class="summary-grid">
+                <div class="summary-card">
+                    <p>Total Assigned Leads</p>
+                    <h2 id="totalAssigned">0</h2>
+                </div>
+                <div class="summary-card">
+                    <p>Total Won Leads</p>
+                    <h2 id="totalWon">0</h2>
+                    <small id="totalWonPercent">0% of assigned leads</small>
+                </div>
+                <div class="summary-card lost-summary">
+                    <p>Total Lost Leads</p>
+                    <h2 id="totalLost">0</h2>
+                    <small id="totalLostPercent">0% of assigned leads</small>
+                </div>
+                <div class="summary-card">
+                    <p>Win Rate</p>
+                    <h2 id="topWinRate">0%</h2>
+                    <small>Based on assigned leads</small>
+                </div>
+            </section>
+
+            <section class="stats-grid">
+                <div class="stat-card">
+                    <p>Handled Leads</p>
+                    <h2 id="handledCount">0</h2>
+                    <small id="handledPercent">0% of assigned leads</small>
+                </div>
+                <div class="stat-card">
+                    <p>Quotations Sent</p>
+                    <h2 id="quoteCount">0</h2>
+                    <small id="quotePercent">0% of assigned leads</small>
+                </div>
+                <div class="stat-card">
+                    <p>Moved to Production</p>
+                    <h2 id="productionCount">0</h2>
+                    <small id="productionPercent">0% of assigned leads</small>
+                </div>
+                <div class="stat-card">
+                    <p>Material Delivered</p>
+                    <h2 id="deliveredCount">0</h2>
+                    <small id="deliveredPercent">0% of assigned leads</small>
+                </div>
+                <div class="stat-card">
+                    <p>Work Complete</p>
+                    <h2 id="completedCount">0</h2>
+                    <small id="completedPercent">0% of assigned leads</small>
+                </div>
+            </section>
+
+            <section class="panel">
+                <div class="section-heading">
+                    <div>
+                        <h2>Add New Lead</h2>
+                        <p>Every new lead starts as Assigned.</p>
+                    </div>
+                </div>
+                <form id="leadForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="leadName">Customer / Lead Name</label>
+                            <input id="leadName" type="text"
+                                placeholder="Enter customer name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="leadDate">Assigned Date</label>
+                            <input id="leadDate" type="date" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="add-lead-btn">+ Add Lead</button>
+                </form>
+            </section>
+        </div>
+
+        <div id="dataPage" class="page" hidden>
+            <header class="topbar">
+                <div>
+                    <h1>Data & Activity</h1>
+                    <p>Manage and review all your leads.</p>
+                </div>
+            </header>
+            <section class="panel">
+                <div class="section-heading">
+                    <h2>My Leads</h2>
+                    <span id="dataLeadCount">0 Leads</span>
+                </div>
+                <div class="form-grid data-filters">
+                    <div class="form-group">
+                        <label for="searchLeads">Search Lead / TPS Code</label>
+                        <input id="searchLeads" type="text"
+                            placeholder="Search customer or TPS code...">
+                    </div>
+                    <div class="form-group">
+                        <label for="statusFilter">Filter by Status</label>
+                        <select id="statusFilter">
+                            <option value="">All Statuses</option>
+                            <option>Assigned</option>
+                            <option>Handled</option>
+                            <option>Quotation Sent</option>
+                            <option>Won</option>
+                            <option>Production</option>
+                            <option>Delivered</option>
+                            <option>Completed</option>
+                            <option>Lost</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Lead</th>
+                                <th>Assigned Date</th>
+                                <th>Status</th>
+                                <th>TPS Code</th>
+                                <th>Last Updated</th>
+                                <th>Loss Reason</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dataTableBody"></tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+
+        <div id="analysisPage" class="page" hidden>
+            <header class="topbar">
+                <div>
+                    <h1>Performance Analysis</h1>
+                    <p>Understand your sales performance and conversion rates.</p>
+                </div>
+                <div class="filter-area">
+                    <select id="analysisPeriod">
+                        <option value="monthly">Monthly</option>
+                        <option value="daily">Daily</option>
+                    </select>
+                    <input type="month" id="analysisMonth">
+                    <input type="date" id="analysisDay" hidden>
+                </div>
+            </header>
+
+            <section class="analysis-summary-grid">
+                <div class="analysis-summary-card">
+                    <p>Assigned Leads</p>
+                    <h2 id="analysisAssigned">0</h2>
+                </div>
+                <div class="analysis-summary-card">
+                    <p>Won Leads</p>
+                    <h2 id="analysisWonCount">0</h2>
+                    <small id="analysisWonPercent">0% of assigned leads</small>
+                </div>
+                <div class="analysis-summary-card">
+                    <p>Win Rate</p>
+                    <h2 class="win-rate" id="analysisWinRate">0%</h2>
+                    <small id="winRateExplanation">Based on assigned leads</small>
+                </div>
+                <div class="analysis-summary-card">
+                    <p>Lost Leads</p>
+                    <h2 class="lost-number" id="analysisLostCount">0</h2>
+                    <small id="lossSummary">0% of assigned leads</small>
+                </div>
+            </section>
+
+            <section class="panel">
+                <h2>Sales Conversion Analysis</h2>
+                <p class="panel-subtitle">
+                    Each stage percentage is calculated against total assigned leads.
+                </p>
+                <div id="funnelAnalysis"></div>
+            </section>
+
+            <section class="panel">
+                <div class="section-heading">
+                    <div>
+                        <h2>Loss Reason Analysis</h2>
+                        <p>Understand why your leads are getting lost.</p>
+                    </div>
+                </div>
+                <div class="loss-analysis-heading">
+                    <span>Loss Reason</span>
+                    <span>Lead Count</span>
+                    <span>% of Assigned Leads</span>
+                </div>
+                <div id="lossReasonList"></div>
+            </section>
+        </div>
+    </main>
+</div>
+
+<div class="modal" id="lossModal">
+    <div class="modal-box">
+        <h2>Lost Lead Reason</h2>
+        <p>Select why this lead was lost.</p>
+        <label for="lossReason">Loss Reason</label>
+        <select id="lossReason">
+            <option value="">Select reason</option>
+            <option>Bad Lead Quality</option>
+            <option>Not Serious Customer</option>
+            <option>No Answer / Unresponsive</option>
+            <option>Project Delayed</option>
+            <option>Rate Issue</option>
+            <option>Transportation / Freight Issue</option>
+            <option>Out of Scope</option>
+            <option>Competitor Selected</option>
+            <option>End User – No Further Requirement</option>
+            <option>Contractor – Closed with Other Company</option>
+            <option>End User – Closed with Other Company</option>
+            <option>Status Not Shared by SE</option>
+            <option>Uncontrollable Reasons</option>
+            <option>Escalation / Discrepancy</option>
+            <option>Out of Scope – SE</option>
+            <option>Requirement Changed</option>
+            <option>Project Cancelled</option>
+            <option>Other</option>
+        </select>
+        <div id="otherReasonBox" hidden>
+            <label for="otherReason">Write your reason</label>
+            <input id="otherReason" type="text" placeholder="Enter your reason">
+        </div>
+        <div class="modal-actions">
+            <button type="button" id="cancelLoss" class="secondary-btn">Cancel</button>
+            <button type="button" id="saveLoss" class="add-lead-btn">Save</button>
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="tpsModal">
+    <div class="modal-box">
+        <h2>Enter TPS Code</h2>
+        <p>Enter the TPS code for this won lead.</p>
+        <label for="tpsCodeInput">TPS Code</label>
+        <input id="tpsCodeInput" type="text" placeholder="Enter TPS code">
+        <div class="modal-actions">
+            <button type="button" id="cancelTps" class="secondary-btn">Cancel</button>
+            <button type="button" id="saveTps" class="add-lead-btn">Save</button>
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="detailsModal">
+    <div class="modal-box details-box">
+        <div class="section-heading">
+            <h2>Lead Details</h2>
+            <button type="button" id="closeDetails" class="secondary-btn">Close</button>
+        </div>
+        <div id="leadDetailsContent"></div>
+        <h3 class="history-title">Activity History</h3>
+        <div id="leadActivityContent"></div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
